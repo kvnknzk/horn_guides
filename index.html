@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>French Horn Guides</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --ink: #181a1f;
+      --ink-muted: #555c68;
+      --border: #e2e5ea;
+      --accent: #1f4b7a;
+      --shadow: 0 1px 3px rgba(16, 24, 40, 0.06);
+      --radius: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 16px 40px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    header {
+      margin-bottom: 28px;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.625rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--ink-muted);
+    }
+
+    section {
+      margin-bottom: 24px;
+    }
+
+    h2 {
+      margin: 0 0 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+    }
+
+    .card-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card {
+      display: block;
+      padding: 14px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .card:hover,
+    .card:focus-visible {
+      border-color: var(--accent);
+      outline: none;
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+
+    .card-desc {
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>French Horn Guides</h1>
+      <p class="subtitle">Printable and smartphone-friendly double horn reference sheets.</p>
+    </header>
+
+    <section aria-labelledby="tuning-heading">
+      <h2 id="tuning-heading">Slide Setup &amp; Tuning Guides</h2>
+      <div class="card-list">
+        <a class="card" href="./tuning_guides/yamaha-567gdb.html">
+          <div class="card-title">Yamaha YHR-567GDB</div>
+          <div class="card-desc">Geyer wrap (8 slides), starting pull table and 4-step staff notation routine.</div>
+        </a>
+        <a class="card" href="./tuning_guides/alexander-103.html">
+          <div class="card-title">Alexander 103 (Detachable Yellow Brass)</div>
+          <div class="card-desc">Alexander wrap (9 slides, independent Bb and F tuning slides) and 5-step staff notation routine.</div>
+        </a>
+      </div>
+    </section>
+
+    <section aria-labelledby="charts-heading">
+      <h2 id="charts-heading">Fingering Charts (A4 Printable)</h2>
+      <div class="card-list">
+        <a class="card" href="./fingering_charts/fingering-chart-f.html">
+          <div class="card-title">Horn in F Fingering Chart</div>
+          <div class="card-desc">Concert F1 to A5 across bass and treble clefs, B and F double horn fingerings.</div>
+        </a>
+        <a class="card" href="./fingering_charts/fingering-chart-eb.html">
+          <div class="card-title">Horn in E&#9837; (Es) Fingering Chart</div>
+          <div class="card-desc">Concert F1 to A5 written in Horn in E&#9837;, B and F double horn fingerings.</div>
+        </a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
