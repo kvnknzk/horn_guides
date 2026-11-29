@@ -34,64 +34,65 @@ GUIDES = [
         "subtitle": "Geyer wrap (8 slides) - Slide setup & 4-step tuning routine (written in Horn in F)",
         "setup_note": (
             "Warm up 5-10 min first. Keep your right hand steady in the bell. "
+            "Confirm whether your thumb trigger is F-standing (thumb = B) or B-standing (thumb = F). "
             "Press the matching valve when moving a valve slide. Play relaxed while looking away "
             "from the tuner, then check the pitch."
         ),
         "slides": [
-            ("Main Tuning Slide", "12-15 mm", "Moves both Bb and F (~15 mm at A=442 Hz; more for A=440)"),
+            ("Main Tuning Slide", "12-15 mm", "Moves both B and F (~15 mm at A=442 Hz; more for A=440)"),
             ("F Tuning Slide", "8-12 mm", "Moves open F side only"),
-            ("Bb 2nd Valve", "2-4 mm", "Very short - move in 1-2 mm steps"),
-            ("Bb 1st Valve", "5-8 mm", "Sets T1 and affects T12"),
-            ("Bb 3rd Valve", "8-12 mm", "Pull slightly longer for T3 (concert D) and T23"),
+            ("B 2nd Valve", "2-4 mm", "Very short - move in 1-2 mm steps"),
+            ("B 1st Valve", "5-8 mm", "Sets B1 and affects B12"),
+            ("B 3rd Valve", "8-12 mm", "Pull slightly longer for B3 (concert D4) and B23"),
             ("F 2nd Valve", "3-5 mm", "Small moves shift pitch clearly"),
-            ("F 1st Valve", "8-12 mm", "Cross-check F1 against T0 on written F4"),
+            ("F 1st Valve", "8-12 mm", "Cross-check F1 against B0 on written F4"),
             ("F 3rd Valve", "12-16 mm", "Slightly longer to keep F23 and F13 from running sharp"),
         ],
         "steps": [
             {
                 "num": "Step 1",
-                "title": "Main Tuning Slide (Open Bb)",
-                "instruction": "Tune open Bb (T0) on both notes. Avoid written A4 (flat 5th harmonic). Do not move the Main slide again in Steps 2-4.",
+                "title": "Main Tuning Slide (Open B)",
+                "instruction": "Tune open B (B0) on both notes. Avoid written A4 (flat 5th harmonic). Do not move the Main slide again in Steps 2-4.",
                 "notes": [
-                    {"vexKey": "f/4", "acc": None, "fingering": "T0", "concert": "Bb3"},
-                    {"vexKey": "c/5", "acc": None, "fingering": "T0", "concert": "F4"},
+                    {"vexKey": "f/4", "acc": None, "fingering": "B0", "concert": "B3"},
+                    {"vexKey": "c/5", "acc": None, "fingering": "B0", "concert": "F4"},
                 ],
             },
             {
                 "num": "Step 2",
                 "title": "F Tuning Slide (Open F)",
-                "instruction": "Tune open F (F0) to match Bb. Alternate F0 and T0 on written C5 until they match seamlessly.",
+                "instruction": "Tune open F (F0) to match B. Alternate F0 and B0 on written C5 until they match cleanly.",
                 "notes": [
                     {"vexKey": "c/4", "acc": None, "fingering": "F0", "concert": "F3"},
                     {"vexKey": "g/4", "acc": None, "fingering": "F0", "concert": "C4"},
-                    {"vexKey": "c/5", "acc": None, "fingering": "F0 / T0", "concert": "F4"},
+                    {"vexKey": "c/5", "acc": None, "fingering": "F0 / B0", "concert": "F4"},
                 ],
             },
             {
                 "num": "Step 3",
-                "title": "Bb Valve Slides (2nd, 1st, 3rd)",
-                "instruction": "Tune Bb 2nd and 1st first. Then set Bb 3rd so T3 plays written D4 and A4 cleanly in tune while keeping T23 usable.",
+                "title": "B Valve Slides (2nd, 1st, 3rd)",
+                "instruction": "Tune B 2nd and 1st first. Then set B 3rd so B3 plays written D4 and A4 cleanly in tune while keeping B23 usable.",
                 "notes": [
-                    {"vexKey": "e/4", "acc": None, "fingering": "T2", "concert": "A3"},
-                    {"vexKey": "b/4", "acc": None, "fingering": "T2", "concert": "E4"},
-                    {"vexKey": "eb/4", "acc": "b", "fingering": "T1", "concert": "Ab3"},
-                    {"vexKey": "bb/4", "acc": "b", "fingering": "T1", "concert": "Eb4"},
-                    {"vexKey": "d/4", "acc": None, "fingering": "T3", "concert": "G3"},
-                    {"vexKey": "a/4", "acc": None, "fingering": "T3", "concert": "D4"},
-                    {"vexKey": "ab/4", "acc": "b", "fingering": "T23", "concert": "Db4"},
+                    {"vexKey": "e/4", "acc": None, "fingering": "B2", "concert": "A3"},
+                    {"vexKey": "b/4", "acc": None, "fingering": "B2", "concert": "E4"},
+                    {"vexKey": "eb/4", "acc": "b", "fingering": "B1", "concert": "As3"},
+                    {"vexKey": "bb/4", "acc": "b", "fingering": "B1", "concert": "Es4"},
+                    {"vexKey": "d/4", "acc": None, "fingering": "B3", "concert": "G3"},
+                    {"vexKey": "a/4", "acc": None, "fingering": "B3", "concert": "D4"},
+                    {"vexKey": "ab/4", "acc": "b", "fingering": "B23", "concert": "Des4"},
                 ],
             },
             {
                 "num": "Step 4",
                 "title": "F Valve Slides (2nd, 1st, 3rd)",
-                "instruction": "Tune F 2nd, then F 1st (cross-check F1 vs. T0 on written F4). Pull F 3rd slightly extra so F13 and F23 do not run sharp.",
+                "instruction": "Tune F 2nd, then F 1st (cross-check F1 vs. B0 on written F4). Pull F 3rd slightly extra using F23 on written Ab3 and cross-checking F13 against open F0 on written G3.",
                 "notes": [
                     {"vexKey": "b/3", "acc": None, "fingering": "F2", "concert": "E3"},
-                    {"vexKey": "f#/4", "acc": "#", "fingering": "F2", "concert": "B3"},
-                    {"vexKey": "bb/3", "acc": "b", "fingering": "F1", "concert": "Eb3"},
-                    {"vexKey": "f/4", "acc": None, "fingering": "F1 / T0", "concert": "Bb3"},
-                    {"vexKey": "d/4", "acc": None, "fingering": "F13", "concert": "G3"},
-                    {"vexKey": "eb/4", "acc": "b", "fingering": "F23", "concert": "Ab3"},
+                    {"vexKey": "f#/4", "acc": "#", "fingering": "F2", "concert": "H3"},
+                    {"vexKey": "bb/3", "acc": "b", "fingering": "F1", "concert": "Es3"},
+                    {"vexKey": "f/4", "acc": "n", "fingering": "F1 / B0", "concert": "B3"},
+                    {"vexKey": "ab/3", "acc": "b", "fingering": "F23", "concert": "Des3"},
+                    {"vexKey": "g/3", "acc": None, "fingering": "F13 / F0", "concert": "C3"},
                 ],
             },
         ],
@@ -101,71 +102,72 @@ GUIDES = [
         "filename": "alexander-103.html",
         "title": "Alexander 103 Tuning Guide",
         "heading": "Alexander 103 (Detachable Yellow Brass)",
-        "subtitle": "Alexander wrap (9 slides, independent Bb & F tuning slides) - 5-step routine (written in Horn in F)",
+        "subtitle": "Alexander wrap (9 slides, independent B & F tuning slides) - 5-step routine (written in Horn in F)",
         "setup_note": (
             "Warm up 5-10 min first. Modern 103s are built around A=442-443 Hz (pull Main slide farther for A=440 Hz). "
-            "Check whether your thumb trigger is F-standing or Bb-standing. Press the matching valve when moving any valve slide."
+            "Confirm whether your thumb trigger is F-standing (thumb = B) or B-standing (thumb = F). "
+            "Press the matching valve when moving any valve slide."
         ),
         "slides": [
             ("Main Tuning Slide", "10-15 mm (442) / 15-20 mm (440)", "Rough overall pitch for both sides"),
-            ("Bb Tuning Slide", "3-6 mm", "Fine-tunes open Bb independently of F"),
-            ("F Tuning Slide", "8-12 mm", "Fine-tunes open F independently of Bb"),
-            ("Bb 2nd Valve", "2-4 mm", "Very short - move in 1-2 mm steps"),
-            ("Bb 1st Valve", "5-8 mm", "Sets Bb 1 and affects Bb 1-2"),
-            ("Bb 3rd Valve", "8-12 mm", "Pull slightly longer for Bb 3 (concert D) and Bb 2-3"),
+            ("B Tuning Slide", "3-6 mm", "Fine-tunes open B independently of F"),
+            ("F Tuning Slide", "8-12 mm", "Fine-tunes open F independently of B"),
+            ("B 2nd Valve", "2-4 mm", "Very short - move in 1-2 mm steps"),
+            ("B 1st Valve", "5-8 mm", "Sets B1 and affects B12"),
+            ("B 3rd Valve", "8-12 mm", "Pull slightly longer for B3 (concert D4) and B23"),
             ("F 2nd Valve", "3-5 mm", "Small moves shift pitch clearly"),
-            ("F 1st Valve", "8-12 mm", "Cross-check F 1 against open Bb on written F4"),
-            ("F 3rd Valve", "12-16 mm", "Slightly longer to keep F 2-3 and F 1-3 from running sharp"),
+            ("F 1st Valve", "8-12 mm", "Cross-check F1 against open B0 on written F4"),
+            ("F 3rd Valve", "12-16 mm", "Slightly longer to keep F23 and F13 from running sharp"),
         ],
         "steps": [
             {
                 "num": "Step 1 & 2",
-                "title": "Main Slide, then Independent Bb Slide",
-                "instruction": "Set the Main slide to bring open Bb close to center (leaving 3-6 mm on the Bb slide), then dial in exact open Bb pitch with the Bb Tuning Slide.",
+                "title": "Main Slide, then Independent B Slide",
+                "instruction": "Set the Main slide to bring open B (B0) close to center (leaving 3-6 mm on the B slide), then dial in exact open B pitch with the B Tuning Slide.",
                 "notes": [
-                    {"vexKey": "f/4", "acc": None, "fingering": "Bb 0", "concert": "Bb3"},
-                    {"vexKey": "c/5", "acc": None, "fingering": "Bb 0", "concert": "F4"},
+                    {"vexKey": "f/4", "acc": None, "fingering": "B0", "concert": "B3"},
+                    {"vexKey": "c/5", "acc": None, "fingering": "B0", "concert": "F4"},
                 ],
             },
             {
                 "num": "Step 3",
                 "title": "Independent F Tuning Slide (Open F)",
-                "instruction": "Match open F to open Bb using the F Tuning Slide only. Alternate F 0 and Bb 0 on written C5 to confirm alignment.",
+                "instruction": "Match open F (F0) to open B (B0) using the F Tuning Slide only. Alternate F0 and B0 on written C5 to confirm alignment.",
                 "notes": [
-                    {"vexKey": "c/4", "acc": None, "fingering": "F 0", "concert": "F3"},
-                    {"vexKey": "g/4", "acc": None, "fingering": "F 0", "concert": "C4"},
-                    {"vexKey": "c/5", "acc": None, "fingering": "F 0 / Bb 0", "concert": "F4"},
+                    {"vexKey": "c/4", "acc": None, "fingering": "F0", "concert": "F3"},
+                    {"vexKey": "g/4", "acc": None, "fingering": "F0", "concert": "C4"},
+                    {"vexKey": "c/5", "acc": None, "fingering": "F0 / B0", "concert": "F4"},
                 ],
             },
             {
                 "num": "Step 4",
-                "title": "Bb Valve Slides (2nd, 1st, 3rd)",
-                "instruction": "Tune Bb 2nd and 1st first. Then set Bb 3rd so Bb 3 plays written D4 and A4 cleanly in tune while keeping Bb 2-3 usable.",
+                "title": "B Valve Slides (2nd, 1st, 3rd)",
+                "instruction": "Tune B 2nd and 1st first. Then set B 3rd so B3 plays written D4 and A4 cleanly in tune while keeping B23 usable.",
                 "notes": [
-                    {"vexKey": "e/4", "acc": None, "fingering": "Bb 2", "concert": "A3"},
-                    {"vexKey": "b/4", "acc": None, "fingering": "Bb 2", "concert": "E4"},
-                    {"vexKey": "eb/4", "acc": "b", "fingering": "Bb 1", "concert": "Ab3"},
-                    {"vexKey": "bb/4", "acc": "b", "fingering": "Bb 1", "concert": "Eb4"},
-                    {"vexKey": "d/4", "acc": None, "fingering": "Bb 3", "concert": "G3"},
-                    {"vexKey": "a/4", "acc": None, "fingering": "Bb 3", "concert": "D4"},
-                    {"vexKey": "ab/4", "acc": "b", "fingering": "Bb 23", "concert": "Db4"},
+                    {"vexKey": "e/4", "acc": None, "fingering": "B2", "concert": "A3"},
+                    {"vexKey": "b/4", "acc": None, "fingering": "B2", "concert": "E4"},
+                    {"vexKey": "eb/4", "acc": "b", "fingering": "B1", "concert": "As3"},
+                    {"vexKey": "bb/4", "acc": "b", "fingering": "B1", "concert": "Es4"},
+                    {"vexKey": "d/4", "acc": None, "fingering": "B3", "concert": "G3"},
+                    {"vexKey": "a/4", "acc": None, "fingering": "B3", "concert": "D4"},
+                    {"vexKey": "ab/4", "acc": "b", "fingering": "B23", "concert": "Des4"},
                 ],
             },
             {
                 "num": "Step 5",
                 "title": "F Valve Slides (2nd, 1st, 3rd)",
-                "instruction": "Tune F 2nd, then F 1st (cross-check F 1 vs. open Bb on written F4). Pull F 3rd slightly extra so F 1-3 and F 2-3 do not run sharp.",
+                "instruction": "Tune F 2nd, then F 1st (cross-check F1 vs. B0 on written F4). Pull F 3rd slightly extra using F23 on written Ab3 and cross-checking F13 against open F0 on written G3.",
                 "notes": [
-                    {"vexKey": "b/3", "acc": None, "fingering": "F 2", "concert": "E3"},
-                    {"vexKey": "f#/4", "acc": "#", "fingering": "F 2", "concert": "B3"},
-                    {"vexKey": "bb/3", "acc": "b", "fingering": "F 1", "concert": "Eb3"},
-                    {"vexKey": "f/4", "acc": None, "fingering": "F 1 / Bb 0", "concert": "Bb3"},
-                    {"vexKey": "d/4", "acc": None, "fingering": "F 13", "concert": "G3"},
-                    {"vexKey": "eb/4", "acc": "b", "fingering": "F 23", "concert": "Ab3"},
+                    {"vexKey": "b/3", "acc": None, "fingering": "F2", "concert": "E3"},
+                    {"vexKey": "f#/4", "acc": "#", "fingering": "F2", "concert": "H3"},
+                    {"vexKey": "bb/3", "acc": "b", "fingering": "F1", "concert": "Es3"},
+                    {"vexKey": "f/4", "acc": "n", "fingering": "F1 / B0", "concert": "B3"},
+                    {"vexKey": "ab/3", "acc": "b", "fingering": "F23", "concert": "Des3"},
+                    {"vexKey": "g/3", "acc": None, "fingering": "F13 / F0", "concert": "C3"},
                 ],
             },
         ],
-        "daily_note": "Daily habit: once the Bb slide, F slide, and 6 valve slides are balanced, leave them fixed and use only the Main Tuning Slide for temperature changes.",
+        "daily_note": "Daily habit: once the B slide, F slide, and 6 valve slides are balanced, leave them fixed and use only the Main Tuning Slide for temperature changes.",
     },
 ]
 
@@ -183,7 +185,7 @@ VEXFLOW_STEP_RENDER_JS = r"""
     const rightPad = 14;
     const colWidth = count <= 3 ? 76 : 64;
     const width = clefWidth + count * colWidth + rightPad;
-    const height = 144;
+    const height = 154;
 
     const container = document.createElement('div');
     document.body.appendChild(container);
@@ -229,7 +231,7 @@ VEXFLOW_STEP_RENDER_JS = r"""
       // Fingering label (bold)
       const fText = document.createElementNS(ns, 'text');
       fText.setAttribute('x', colCenter.toFixed(2));
-      fText.setAttribute('y', '120');
+      fText.setAttribute('y', '130');
       fText.setAttribute('text-anchor', 'middle');
       fText.setAttribute('font-family', '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif');
       fText.setAttribute('font-size', '11.5');
@@ -241,7 +243,7 @@ VEXFLOW_STEP_RENDER_JS = r"""
       // Concert pitch label (tuner target)
       const cText = document.createElementNS(ns, 'text');
       cText.setAttribute('x', colCenter.toFixed(2));
-      cText.setAttribute('y', '135');
+      cText.setAttribute('y', '145');
       cText.setAttribute('text-anchor', 'middle');
       cText.setAttribute('font-family', '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif');
       cText.setAttribute('font-size', '10');
@@ -626,7 +628,7 @@ def build_html(guide, svgs, bravura_uri):
 
     <section aria-labelledby="steps-heading">
       <h2 id="steps-heading">Tuning Routine (Follow in Order)</h2>
-      <p class="legend-line">Top label under each note = fingering. Bottom label = concert pitch (tuner target).</p>
+      <p class="legend-line">Top label = fingering (B / F side). Bottom label = concert pitch in German notation (B = B&#9837;, H = B&#9838;).</p>
       <div class="steps">
         {''.join(step_cards)}
       </div>
