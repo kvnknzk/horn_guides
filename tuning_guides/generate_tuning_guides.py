@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 """
 Generate self-contained, smartphone-friendly, single-page A4 printable
-double French horn tuning guides with inline VexFlow SVG staff notation:
+double French horn tuning guides with inline VexFlow SVG staff notation
+(English and Japanese):
   - tuning_guides/yamaha-567gdb.html
+  - tuning_guides/yamaha-567gdb-ja.html
   - tuning_guides/alexander-103.html
+  - tuning_guides/alexander-103-ja.html
 
 Usage:
   python3 tuning_guides/generate_tuning_guides.py
@@ -26,9 +29,70 @@ def extract_bravura_data_uri():
     return src[idx:end]
 
 
+# Shared musical notation for each step (written in Horn in F, German concert pitches)
+SHARED_STEP_NOTES = [
+    # Step 1 (Yamaha) / Step 1 & 2 (Alexander): Open B
+    [
+        {"vexKey": "f/4", "acc": None, "fingering": "B0", "concert": "B3"},
+        {"vexKey": "c/5", "acc": None, "fingering": "B0", "concert": "F4"},
+    ],
+    # Step 2 (Yamaha) / Step 3 (Alexander): Open F
+    [
+        {"vexKey": "c/4", "acc": None, "fingering": "F0", "concert": "F3"},
+        {"vexKey": "g/4", "acc": None, "fingering": "F0", "concert": "C4"},
+        {"vexKey": "c/5", "acc": None, "fingering": "F0 / B0", "concert": "F4"},
+    ],
+    # Step 3 (Yamaha) / Step 4 (Alexander): B valve slides
+    [
+        {"vexKey": "e/4", "acc": None, "fingering": "B2", "concert": "A3"},
+        {"vexKey": "b/4", "acc": None, "fingering": "B2", "concert": "E4"},
+        {"vexKey": "eb/4", "acc": "b", "fingering": "B1", "concert": "As3"},
+        {"vexKey": "bb/4", "acc": "b", "fingering": "B1", "concert": "Es4"},
+        {"vexKey": "d/4", "acc": None, "fingering": "B3", "concert": "G3"},
+        {"vexKey": "a/4", "acc": None, "fingering": "B3", "concert": "D4"},
+        {"vexKey": "ab/4", "acc": "b", "fingering": "B23", "concert": "Des4"},
+    ],
+    # Step 4 (Yamaha) / Step 5 (Alexander): F valve slides
+    [
+        {"vexKey": "b/3", "acc": None, "fingering": "F2", "concert": "E3"},
+        {"vexKey": "f#/4", "acc": "#", "fingering": "F2", "concert": "H3"},
+        {"vexKey": "bb/3", "acc": "b", "fingering": "F1", "concert": "Es3"},
+        {"vexKey": "f/4", "acc": "n", "fingering": "F1 / B0", "concert": "B3"},
+        {"vexKey": "ab/3", "acc": "b", "fingering": "F23", "concert": "Des3"},
+        {"vexKey": "g/3", "acc": None, "fingering": "F13 / F0", "concert": "C3"},
+    ],
+]
+
+
+UI_STRINGS = {
+    "en": {
+        "back_label": "All Horn Guides",
+        "alt_lang_label": "日本語",
+        "slides_heading": "Initial Slide Positions (Before Warm-Up, ~20 °C)",
+        "th_slide": "Slide",
+        "th_pull": "Start Pull",
+        "th_note": "Notes",
+        "steps_heading": "Tuning Routine (Follow in Order)",
+        "legend_html": "Top label = fingering (B / F side). Bottom label = concert pitch in German notation (B = B&#9837;, H = B&#9838;).",
+    },
+    "ja": {
+        "back_label": "ガイド一覧へ戻る",
+        "alt_lang_label": "English",
+        "slides_heading": "初期の抜差管目安（ウォームアップ前・室温約20 °C）",
+        "th_slide": "抜差管",
+        "th_pull": "初期目安",
+        "th_note": "ポイント",
+        "steps_heading": "チューニング手順（順番通りに実施）",
+        "legend_html": "上段＝運指（B管 / F管）、下段＝実音（ドイツ音名：B = B&#9837;、H = B&#9838;）。",
+    },
+}
+
+
 GUIDES = [
     {
+        "lang": "en",
         "filename": "yamaha-567gdb.html",
+        "alt_filename": "yamaha-567gdb-ja.html",
         "title": "Yamaha YHR-567GDB Tuning Guide",
         "heading": "Yamaha YHR-567GDB",
         "subtitle": "Geyer wrap (8 slides) - Slide setup & 4-step tuning routine (written in Horn in F)",
@@ -53,53 +117,75 @@ GUIDES = [
                 "num": "Step 1",
                 "title": "Main Tuning Slide (Open B)",
                 "instruction": "Tune open B (B0) on both notes. Avoid written A4 (flat 5th harmonic). Do not move the Main slide again in Steps 2-4.",
-                "notes": [
-                    {"vexKey": "f/4", "acc": None, "fingering": "B0", "concert": "B3"},
-                    {"vexKey": "c/5", "acc": None, "fingering": "B0", "concert": "F4"},
-                ],
             },
             {
                 "num": "Step 2",
                 "title": "F Tuning Slide (Open F)",
                 "instruction": "Tune open F (F0) to match B. Alternate F0 and B0 on written C5 until they match cleanly.",
-                "notes": [
-                    {"vexKey": "c/4", "acc": None, "fingering": "F0", "concert": "F3"},
-                    {"vexKey": "g/4", "acc": None, "fingering": "F0", "concert": "C4"},
-                    {"vexKey": "c/5", "acc": None, "fingering": "F0 / B0", "concert": "F4"},
-                ],
             },
             {
                 "num": "Step 3",
                 "title": "B Valve Slides (2nd, 1st, 3rd)",
                 "instruction": "Tune B 2nd and 1st first. Then set B 3rd so B3 plays written D4 and A4 cleanly in tune while keeping B23 usable.",
-                "notes": [
-                    {"vexKey": "e/4", "acc": None, "fingering": "B2", "concert": "A3"},
-                    {"vexKey": "b/4", "acc": None, "fingering": "B2", "concert": "E4"},
-                    {"vexKey": "eb/4", "acc": "b", "fingering": "B1", "concert": "As3"},
-                    {"vexKey": "bb/4", "acc": "b", "fingering": "B1", "concert": "Es4"},
-                    {"vexKey": "d/4", "acc": None, "fingering": "B3", "concert": "G3"},
-                    {"vexKey": "a/4", "acc": None, "fingering": "B3", "concert": "D4"},
-                    {"vexKey": "ab/4", "acc": "b", "fingering": "B23", "concert": "Des4"},
-                ],
             },
             {
                 "num": "Step 4",
                 "title": "F Valve Slides (2nd, 1st, 3rd)",
                 "instruction": "Tune F 2nd, then F 1st (cross-check F1 vs. B0 on written F4). Pull F 3rd slightly extra using F23 on written Ab3 and cross-checking F13 against open F0 on written G3.",
-                "notes": [
-                    {"vexKey": "b/3", "acc": None, "fingering": "F2", "concert": "E3"},
-                    {"vexKey": "f#/4", "acc": "#", "fingering": "F2", "concert": "H3"},
-                    {"vexKey": "bb/3", "acc": "b", "fingering": "F1", "concert": "Es3"},
-                    {"vexKey": "f/4", "acc": "n", "fingering": "F1 / B0", "concert": "B3"},
-                    {"vexKey": "ab/3", "acc": "b", "fingering": "F23", "concert": "Des3"},
-                    {"vexKey": "g/3", "acc": None, "fingering": "F13 / F0", "concert": "C3"},
-                ],
             },
         ],
         "daily_note": "Daily habit: record your final millimeter gaps once balanced, leave the 6 valve slides alone, and adjust only the Main slide (and F slide if needed) for room temperature.",
     },
     {
+        "lang": "ja",
+        "filename": "yamaha-567gdb-ja.html",
+        "alt_filename": "yamaha-567gdb.html",
+        "title": "Yamaha YHR-567GDB チューニングガイド",
+        "heading": "Yamaha YHR-567GDB",
+        "subtitle": "ガイヤー巻き（抜差管8本）- 初期セッティング & 4ステップ調整手順（F管記譜）",
+        "setup_note": (
+            "最初に5〜10分ほどウォームアップし、ベル内の右手位置を一定に保ちます。"
+            "親指レバーがF管ベース（親指＝B管）かB管ベース（親指＝F管）かを確認してください。"
+            "抜差管を動かすときは対応するレバーを押してから操作し、チューナーを見ずに吹いてから音程を確認します。"
+        ),
+        "slides": [
+            ("主管", "12-15 mm", "B管・F管の両方が動く（A=442 Hzで約15 mm、440 Hzはさらに長め）"),
+            ("F管チューニング管", "8-12 mm", "F管の開放音程のみを調整"),
+            ("B管 2番抜差管", "2-4 mm", "非常に短いため1〜2 mm単位で微調整"),
+            ("B管 1番抜差管", "5-8 mm", "B1の音程を決め、B12にも影響"),
+            ("B管 3番抜差管", "8-12 mm", "B3（実音D4）とB23のためにやや長めに抜く"),
+            ("F管 2番抜差管", "3-5 mm", "わずかな動きで音程が大きく変化"),
+            ("F管 1番抜差管", "8-12 mm", "記譜F4でF1とB0を吹き比べて確認"),
+            ("F管 3番抜差管", "12-16 mm", "F23・F13が高くなりすぎないよう少し長めに抜く"),
+        ],
+        "steps": [
+            {
+                "num": "Step 1",
+                "title": "主管（B管開放）",
+                "instruction": "B管開放（B0）で2音を合わせます。記譜A4（低めの第5倍音）は避けてください。Step 2〜4では主管を動かさないようにします。",
+            },
+            {
+                "num": "Step 2",
+                "title": "F管チューニング管（F管開放）",
+                "instruction": "F管開放（F0）をB管に合わせます。記譜C5でF0とB0を交互に吹き、音程がきれいに揃う位置に調整します。",
+            },
+            {
+                "num": "Step 3",
+                "title": "B管抜差管（2番・1番・3番）",
+                "instruction": "B管の2番、1番の順に合わせます。次にB管3番を、B3の記譜D4・A4がきれいに合い、B23も使える位置に設定します。",
+            },
+            {
+                "num": "Step 4",
+                "title": "F管抜差管（2番・1番・3番）",
+                "instruction": "F管2番、次にF管1番（記譜F4でF1とB0を吹き比べ）を合わせます。F管3番は記譜Ab3（F23）と、記譜G3でのF13とF0の吹き比べでやや長めに調整します。",
+            },
+        ],
+        "daily_note": "日々の習慣：全体のバランスが決まったら抜き幅（mm）を記録しておき、6本の枝管は固定したまま、室温変化には主管（必要に応じてF管チューニング管）だけで対応します。",
+    },
+    {
+        "lang": "en",
         "filename": "alexander-103.html",
+        "alt_filename": "alexander-103-ja.html",
         "title": "Alexander 103 Tuning Guide",
         "heading": "Alexander 103 (Detachable Yellow Brass)",
         "subtitle": "Alexander wrap (9 slides, independent B & F tuning slides) - 5-step routine (written in Horn in F)",
@@ -124,62 +210,81 @@ GUIDES = [
                 "num": "Step 1 & 2",
                 "title": "Main Slide, then Independent B Slide",
                 "instruction": "Set the Main slide to bring open B (B0) close to center (leaving 3-6 mm on the B slide), then dial in exact open B pitch with the B Tuning Slide.",
-                "notes": [
-                    {"vexKey": "f/4", "acc": None, "fingering": "B0", "concert": "B3"},
-                    {"vexKey": "c/5", "acc": None, "fingering": "B0", "concert": "F4"},
-                ],
             },
             {
                 "num": "Step 3",
                 "title": "Independent F Tuning Slide (Open F)",
                 "instruction": "Match open F (F0) to open B (B0) using the F Tuning Slide only. Alternate F0 and B0 on written C5 to confirm alignment.",
-                "notes": [
-                    {"vexKey": "c/4", "acc": None, "fingering": "F0", "concert": "F3"},
-                    {"vexKey": "g/4", "acc": None, "fingering": "F0", "concert": "C4"},
-                    {"vexKey": "c/5", "acc": None, "fingering": "F0 / B0", "concert": "F4"},
-                ],
             },
             {
                 "num": "Step 4",
                 "title": "B Valve Slides (2nd, 1st, 3rd)",
                 "instruction": "Tune B 2nd and 1st first. Then set B 3rd so B3 plays written D4 and A4 cleanly in tune while keeping B23 usable.",
-                "notes": [
-                    {"vexKey": "e/4", "acc": None, "fingering": "B2", "concert": "A3"},
-                    {"vexKey": "b/4", "acc": None, "fingering": "B2", "concert": "E4"},
-                    {"vexKey": "eb/4", "acc": "b", "fingering": "B1", "concert": "As3"},
-                    {"vexKey": "bb/4", "acc": "b", "fingering": "B1", "concert": "Es4"},
-                    {"vexKey": "d/4", "acc": None, "fingering": "B3", "concert": "G3"},
-                    {"vexKey": "a/4", "acc": None, "fingering": "B3", "concert": "D4"},
-                    {"vexKey": "ab/4", "acc": "b", "fingering": "B23", "concert": "Des4"},
-                ],
             },
             {
                 "num": "Step 5",
                 "title": "F Valve Slides (2nd, 1st, 3rd)",
                 "instruction": "Tune F 2nd, then F 1st (cross-check F1 vs. B0 on written F4). Pull F 3rd slightly extra using F23 on written Ab3 and cross-checking F13 against open F0 on written G3.",
-                "notes": [
-                    {"vexKey": "b/3", "acc": None, "fingering": "F2", "concert": "E3"},
-                    {"vexKey": "f#/4", "acc": "#", "fingering": "F2", "concert": "H3"},
-                    {"vexKey": "bb/3", "acc": "b", "fingering": "F1", "concert": "Es3"},
-                    {"vexKey": "f/4", "acc": "n", "fingering": "F1 / B0", "concert": "B3"},
-                    {"vexKey": "ab/3", "acc": "b", "fingering": "F23", "concert": "Des3"},
-                    {"vexKey": "g/3", "acc": None, "fingering": "F13 / F0", "concert": "C3"},
-                ],
             },
         ],
         "daily_note": "Daily habit: once the B slide, F slide, and 6 valve slides are balanced, leave them fixed and use only the Main Tuning Slide for temperature changes.",
+    },
+    {
+        "lang": "ja",
+        "filename": "alexander-103-ja.html",
+        "alt_filename": "alexander-103.html",
+        "title": "Alexander 103 チューニングガイド",
+        "heading": "Alexander 103（ベルカット・イエローブラス）",
+        "subtitle": "アレキサンダー巻き（抜差管9本・B管/F管独立チューニング管）- 5ステップ調整手順（F管記譜）",
+        "setup_note": (
+            "最初に5〜10分ほどウォームアップします。現行の103はA=442〜443 Hz基準の設計のため、A=440 Hzでは主管をやや長めに抜きます。"
+            "親指レバーがF管ベース（親指＝B管）かB管ベース（親指＝F管）かを確認し、抜差管を動かすときは対応するレバーを押してから操作してください。"
+        ),
+        "slides": [
+            ("主管", "10-15 mm (442) / 15-20 mm (440)", "B管・F管全体の基準音程を大まかに合わせる"),
+            ("B管チューニング管", "3-6 mm", "F管に影響せずB管開放を微調整"),
+            ("F管チューニング管", "8-12 mm", "B管に影響せずF管開放を微調整"),
+            ("B管 2番抜差管", "2-4 mm", "非常に短いため1〜2 mm単位で微調整"),
+            ("B管 1番抜差管", "5-8 mm", "B1の音程を決め、B12にも影響"),
+            ("B管 3番抜差管", "8-12 mm", "B3（実音D4）とB23のためにやや長めに抜く"),
+            ("F管 2番抜差管", "3-5 mm", "わずかな動きで音程が大きく変化"),
+            ("F管 1番抜差管", "8-12 mm", "記譜F4でF1とB0を吹き比べて確認"),
+            ("F管 3番抜差管", "12-16 mm", "F23・F13が高くなりすぎないよう少し長めに抜く"),
+        ],
+        "steps": [
+            {
+                "num": "Step 1 & 2",
+                "title": "主管、続いてB管独立チューニング管",
+                "instruction": "まず主管でB管開放（B0）を中央付近に合わせ（B管チューニング管に3〜6 mmの余裕を残す）、次にB管チューニング管で正確な音程に追い込みます。",
+            },
+            {
+                "num": "Step 3",
+                "title": "F管独立チューニング管（F管開放）",
+                "instruction": "F管チューニング管のみを使い、F管開放（F0）をB管開放（B0）に合わせます。記譜C5でF0とB0を交互に吹いて一致を確認します。",
+            },
+            {
+                "num": "Step 4",
+                "title": "B管抜差管（2番・1番・3番）",
+                "instruction": "B管の2番、1番の順に合わせます。次にB管3番を、B3の記譜D4・A4がきれいに合い、B23も使える位置に設定します。",
+            },
+            {
+                "num": "Step 5",
+                "title": "F管抜差管（2番・1番・3番）",
+                "instruction": "F管2番、次にF管1番（記譜F4でF1とB0を吹き比べ）を合わせます。F管3番は記譜Ab3（F23）と、記譜G3でのF13とF0の吹き比べでやや長めに調整します。",
+            },
+        ],
+        "daily_note": "日々の習慣：B管・F管の各チューニング管と6本の枝管のバランスが決まったら固定しておき、日々の室温変化には主管のみで調整します。",
     },
 ]
 
 
 VEXFLOW_STEP_RENDER_JS = r"""
-({ steps }) => {
+({ stepNotesList }) => {
   const VF = window.VexFlow;
   const { Renderer, Stave, StaveNote, Accidental, TickContext } = VF;
   const results = [];
 
-  for (const step of steps) {
-    const notes = step.notes;
+  for (const notes of stepNotesList) {
     const count = notes.length;
     const clefWidth = 52;
     const rightPad = 14;
@@ -268,6 +373,8 @@ VEXFLOW_STEP_RENDER_JS = r"""
 
 
 def build_html(guide, svgs, bravura_uri):
+    ui = UI_STRINGS[guide["lang"]]
+
     slide_rows = "\n".join(
         f"<tr><td class=\"col-slide\">{html_lib.escape(name)}</td>"
         f"<td class=\"col-pull\">{html_lib.escape(pull)}</td>"
@@ -291,7 +398,7 @@ def build_html(guide, svgs, bravura_uri):
         )
 
     return f"""<!DOCTYPE html>
-<html lang="en">
+<html lang="{html_lib.escape(guide['lang'])}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -329,8 +436,8 @@ def build_html(guide, svgs, bravura_uri):
       padding: 16px 12px 32px;
       background: var(--bg);
       color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      line-height: 1.45;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, Helvetica, Arial, sans-serif;
+      line-height: 1.5;
       -webkit-font-smoothing: antialiased;
     }}
 
@@ -340,6 +447,10 @@ def build_html(guide, svgs, bravura_uri):
     }}
 
     .top-nav {{
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
       margin-bottom: 12px;
     }}
 
@@ -599,7 +710,10 @@ def build_html(guide, svgs, bravura_uri):
 </head>
 <body>
   <main class="sheet">
-    <nav class="top-nav"><a href="../index.html">&larr; All Horn Guides</a></nav>
+    <nav class="top-nav">
+      <a href="../index.html">&larr; {html_lib.escape(ui['back_label'])}</a>
+      <a href="./{html_lib.escape(guide['alt_filename'])}">{html_lib.escape(ui['alt_lang_label'])}</a>
+    </nav>
 
     <header class="page-header">
       <h1>{html_lib.escape(guide['heading'])}</h1>
@@ -609,14 +723,14 @@ def build_html(guide, svgs, bravura_uri):
     <p class="setup-box">{html_lib.escape(guide['setup_note'])}</p>
 
     <section aria-labelledby="slides-heading">
-      <h2 id="slides-heading">Initial Slide Positions (Before Warm-Up, ~20 &deg;C)</h2>
+      <h2 id="slides-heading">{html_lib.escape(ui['slides_heading'])}</h2>
       <div class="table-card">
         <table>
           <thead>
             <tr>
-              <th>Slide</th>
-              <th>Start Pull</th>
-              <th>Notes</th>
+              <th>{html_lib.escape(ui['th_slide'])}</th>
+              <th>{html_lib.escape(ui['th_pull'])}</th>
+              <th>{html_lib.escape(ui['th_note'])}</th>
             </tr>
           </thead>
           <tbody>
@@ -627,8 +741,8 @@ def build_html(guide, svgs, bravura_uri):
     </section>
 
     <section aria-labelledby="steps-heading">
-      <h2 id="steps-heading">Tuning Routine (Follow in Order)</h2>
-      <p class="legend-line">Top label = fingering (B / F side). Bottom label = concert pitch in German notation (B = B&#9837;, H = B&#9838;).</p>
+      <h2 id="steps-heading">{html_lib.escape(ui['steps_heading'])}</h2>
+      <p class="legend-line">{ui['legend_html']}</p>
       <div class="steps">
         {''.join(step_cards)}
       </div>
@@ -652,8 +766,9 @@ def main():
         page.add_script_tag(path=str(vexflow_path))
         page.evaluate("() => document.fonts.ready")
 
+        svgs = page.evaluate(VEXFLOW_STEP_RENDER_JS, {"stepNotesList": SHARED_STEP_NOTES})
+
         for guide in GUIDES:
-            svgs = page.evaluate(VEXFLOW_STEP_RENDER_JS, {"steps": guide["steps"]})
             out_path = OUT_DIR / guide["filename"]
             html = build_html(guide, svgs, bravura_uri)
             out_path.write_text(html, encoding="utf-8")

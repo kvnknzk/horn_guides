@@ -71,9 +71,15 @@
       gap: 10px;
     }
 
+    .card-row {
+      display: flex;
+      gap: 8px;
+    }
+
     .card {
-      display: block;
-      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      padding: 12px 16px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
@@ -81,6 +87,17 @@
       text-decoration: none;
       color: inherit;
       transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .card-main {
+      flex: 1;
+    }
+
+    .card-lang {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--accent);
+      white-space: nowrap;
     }
 
     .card:hover,
@@ -93,12 +110,6 @@
       font-size: 1rem;
       font-weight: 600;
       color: var(--ink);
-      margin-bottom: 3px;
-    }
-
-    .card-desc {
-      font-size: 0.875rem;
-      color: var(--ink-muted);
     }
   </style>
 </head>
@@ -112,14 +123,18 @@
     <section aria-labelledby="tuning-heading">
       <h2 id="tuning-heading">Slide Setup &amp; Tuning Guides</h2>
       <div class="card-list">
-        <a class="card" href="./tuning_guides/yamaha-567gdb.html">
-          <div class="card-title">Yamaha YHR-567GDB</div>
-          <div class="card-desc">Geyer wrap (8 slides), starting pull table and 4-step staff notation routine.</div>
-        </a>
-        <a class="card" href="./tuning_guides/alexander-103.html">
-          <div class="card-title">Alexander 103 (Detachable Yellow Brass)</div>
-          <div class="card-desc">Alexander wrap (9 slides, independent Bb and F tuning slides) and 5-step staff notation routine.</div>
-        </a>
+        <div class="card-row">
+          <a class="card card-main" href="./tuning_guides/yamaha-567gdb.html">
+            <div class="card-title">Yamaha YHR-567GDB</div>
+          </a>
+          <a class="card card-lang" href="./tuning_guides/yamaha-567gdb-ja.html" lang="ja" aria-label="Yamaha YHR-567GDB 日本語">日本語</a>
+        </div>
+        <div class="card-row">
+          <a class="card card-main" href="./tuning_guides/alexander-103.html">
+            <div class="card-title">Alexander 103 (Detachable Yellow Brass)</div>
+          </a>
+          <a class="card card-lang" href="./tuning_guides/alexander-103-ja.html" lang="ja" aria-label="Alexander 103 日本語">日本語</a>
+        </div>
       </div>
     </section>
 
@@ -128,11 +143,9 @@
       <div class="card-list">
         <a class="card" href="./fingering_charts/fingering-chart-f.html">
           <div class="card-title">Horn in F Fingering Chart</div>
-          <div class="card-desc">Concert F1 to A5 across bass and treble clefs, B and F double horn fingerings.</div>
         </a>
         <a class="card" href="./fingering_charts/fingering-chart-eb.html">
           <div class="card-title">Horn in E&#9837; (Es) Fingering Chart</div>
-          <div class="card-desc">Concert F1 to A5 written in Horn in E&#9837;, B and F double horn fingerings.</div>
         </a>
       </div>
     </section>
