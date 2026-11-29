@@ -8,9 +8,9 @@ Standalone, printable, and smartphone-friendly reference sheets for double Frenc
 - **Fingering Charts (A4 printable):** Self-contained single-page reference sheets for double French horn (`B` / `F` sides), aligned by concert pitch (`F1` to `A5`) from bass clef to treble clef.
   - [Horn in F Fingering Chart](https://kvnknzk.github.io/horn_guides/fingering_charts/fingering-chart-f.html)
   - [Horn in E♭ (Es) Fingering Chart](https://kvnknzk.github.io/horn_guides/fingering_charts/fingering-chart-eb.html)
-- **Slide Setup & Tuning Guides (Mobile + A4 printable):** All test notes rendered on treble-clef staves using VexFlow (inline SVG + embedded Bravura font).
-  - [Yamaha YHR-567GDB](https://kvnknzk.github.io/horn_guides/tuning_guides/yamaha-567gdb.html) ([Markdown](./tuning_guides/yamaha-567gdb.md)) - Geyer wrap (8 slides)
-  - [Alexander 103 (Detachable Yellow Brass)](https://kvnknzk.github.io/horn_guides/tuning_guides/alexander-103.html) ([Markdown](./tuning_guides/alexander-103.md)) - Alexander wrap with independent Bb and F tuning slides (9 slides)
+- **Slide Setup & Tuning Guides (Mobile + A4 printable):** Written in Horn in F with German concert pitch labels (`B` / `F` sides), rendered on treble-clef staves using VexFlow (inline SVG + embedded Bravura font).
+  - [Yamaha YHR-567GDB](https://kvnknzk.github.io/horn_guides/tuning_guides/yamaha-567gdb.html) ([日本語](https://kvnknzk.github.io/horn_guides/tuning_guides/yamaha-567gdb-ja.html), [Markdown](./tuning_guides/yamaha-567gdb.md)) - Geyer wrap (8 slides)
+  - [Alexander 103 (Detachable Yellow Brass)](https://kvnknzk.github.io/horn_guides/tuning_guides/alexander-103.html) ([日本語](https://kvnknzk.github.io/horn_guides/tuning_guides/alexander-103-ja.html), [Markdown](./tuning_guides/alexander-103.md)) - Alexander wrap with independent B and F tuning slides (9 slides)
 
 ## Repository Layout
 
@@ -22,9 +22,9 @@ horn_guides/
 │   ├── fingering-chart-eb.html          # Written in Horn in Eb (Es) score
 │   └── generate_charts.py               # Generator using data/music.js + vendor/vexflow.js
 ├── tuning_guides/
-│   ├── yamaha-567gdb.md / .html         # Yamaha YHR-567GDB tuning guide
-│   ├── alexander-103.md / .html         # Alexander 103 tuning guide
-│   └── generate_tuning_guides.py        # Generator using vendor/vexflow.js
+│   ├── yamaha-567gdb.md / .html / -ja.html   # Yamaha YHR-567GDB tuning guide (EN / JA)
+│   ├── alexander-103.md / .html / -ja.html   # Alexander 103 tuning guide (EN / JA)
+│   └── generate_tuning_guides.py             # Generator using vendor/vexflow.js
 ├── data/music.js                        # Pitch and double-horn fingering definitions
 ├── vendor/vexflow.js                    # VexFlow 5.0.0 (build-time SVG generation)
 ├── .nojekyll                            # Serve static HTML directly on GitHub Pages
