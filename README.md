@@ -5,30 +5,42 @@ Standalone, printable, and smartphone-friendly reference sheets for double Frenc
 ## Live Guides
 
 - **Hub:** https://kvnknzk.github.io/horn_guides/
-- **Fingering Charts (A4 printable):**
+- **Fingering Charts (A4 printable):** Self-contained single-page reference sheets for double French horn (`B` / `F` sides), aligned by concert pitch (`F1` to `A5`) from bass clef to treble clef.
   - [Horn in F Fingering Chart](https://kvnknzk.github.io/horn_guides/fingering_charts/fingering-chart-f.html)
   - [Horn in E♭ (Es) Fingering Chart](https://kvnknzk.github.io/horn_guides/fingering_charts/fingering-chart-eb.html)
-- **Slide Setup & Tuning Guides (Mobile + A4 printable):**
-  - [Yamaha YHR-567GDB](https://kvnknzk.github.io/horn_guides/tuning_guides/yamaha-567gdb.html) ([Markdown](./tuning_guides/yamaha-567gdb.md))
-  - [Alexander 103 (Detachable Yellow Brass)](https://kvnknzk.github.io/horn_guides/tuning_guides/alexander-103.html) ([Markdown](./tuning_guides/alexander-103.md))
+- **Slide Setup & Tuning Guides (Mobile + A4 printable):** All test notes rendered on treble-clef staves using VexFlow (inline SVG + embedded Bravura font).
+  - [Yamaha YHR-567GDB](https://kvnknzk.github.io/horn_guides/tuning_guides/yamaha-567gdb.html) ([Markdown](./tuning_guides/yamaha-567gdb.md)) - Geyer wrap (8 slides)
+  - [Alexander 103 (Detachable Yellow Brass)](https://kvnknzk.github.io/horn_guides/tuning_guides/alexander-103.html) ([Markdown](./tuning_guides/alexander-103.md)) - Alexander wrap with independent Bb and F tuning slides (9 slides)
 
 ## Repository Layout
 
 ```text
 horn_guides/
-├── index.html                      # Mobile-friendly landing page
-├── fingering_charts/               # A4 fingering charts + generator
-├── tuning_guides/                  # Tuning Markdown docs + VexFlow HTML generator
-├── data/music.js                   # Pitch and double-horn fingering definitions
-├── vendor/vexflow.js               # VexFlow 5.0.0 (build-time SVG generation)
-└── THIRD_PARTY_LICENSES.md         # MIT (VexFlow) and OFL-1.1 (Bravura) notices
+├── index.html                           # Mobile-friendly landing page
+├── fingering_charts/
+│   ├── fingering-chart-f.html           # Written in Horn in F score
+│   ├── fingering-chart-eb.html          # Written in Horn in Eb (Es) score
+│   └── generate_charts.py               # Generator using data/music.js + vendor/vexflow.js
+├── tuning_guides/
+│   ├── yamaha-567gdb.md / .html         # Yamaha YHR-567GDB tuning guide
+│   ├── alexander-103.md / .html         # Alexander 103 tuning guide
+│   └── generate_tuning_guides.py        # Generator using vendor/vexflow.js
+├── data/music.js                        # Pitch and double-horn fingering definitions
+├── vendor/vexflow.js                    # VexFlow 5.0.0 (build-time SVG generation)
+├── .nojekyll                            # Serve static HTML directly on GitHub Pages
+├── LICENSE                              # MIT License
+└── THIRD_PARTY_LICENSES.md              # Third-party library and font license notices
 ```
 
 ## Regenerating HTML Sheets
 
-Requires Node.js (for `fingering_charts`) and Python with Playwright (`playwright` + Chromium):
+Requires Python with Playwright (`playwright` + Chromium), plus Node.js for `fingering_charts`:
 
 ```bash
 python3 fingering_charts/generate_charts.py
 python3 tuning_guides/generate_tuning_guides.py
 ```
+
+## License
+
+This project is licensed under the [MIT License](./LICENSE). For bundled third-party libraries and fonts, see [THIRD_PARTY_LICENSES.md](./THIRD_PARTY_LICENSES.md).
