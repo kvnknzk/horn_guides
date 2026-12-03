@@ -11,12 +11,25 @@ Standalone, printable, and smartphone-friendly reference sheets for double Frenc
 - **Slide Setup & Tuning Guides (Mobile + A4 printable):** Written in Horn in F with German concert pitch labels (`B` / `F` sides), rendered on treble-clef staves using VexFlow (inline SVG + embedded Bravura font).
   - [Yamaha YHR-567GDB](https://kvnknzk.github.io/horn_guides/tuning_guides/yamaha-567gdb.html) ([日本語](https://kvnknzk.github.io/horn_guides/tuning_guides/yamaha-567gdb-ja.html), [Markdown](./tuning_guides/yamaha-567gdb.md)) - Geyer wrap (8 slides)
   - [Alexander 103 (Detachable Yellow Brass)](https://kvnknzk.github.io/horn_guides/tuning_guides/alexander-103.html) ([日本語](https://kvnknzk.github.io/horn_guides/tuning_guides/alexander-103-ja.html), [Markdown](./tuning_guides/alexander-103.md)) - Alexander wrap with independent B and F tuning slides (9 slides)
+- **ABRSM Horn Technical Requirements (Grades 1-8, A4 printable):** Written in Horn in F (modern bass clef for low notes) with German concert key labels (`F-Dur`, `d-Moll`, etc.), double-horn fingerings (`B` / `F` sides), and deduplicated progression by first grade appearance:
+  - [Scales](https://kvnknzk.github.io/horn_guides/abrsm_scales/scales.html) | [Arpeggios](https://kvnknzk.github.io/horn_guides/abrsm_scales/arpeggios.html) | [Chromatic Scales](https://kvnknzk.github.io/horn_guides/abrsm_scales/chromatic-scales.html) | [Whole-Tone Scales](https://kvnknzk.github.io/horn_guides/abrsm_scales/whole-tone-scales.html) | [Scales in Thirds](https://kvnknzk.github.io/horn_guides/abrsm_scales/scales-in-thirds.html) | [Dominant Sevenths](https://kvnknzk.github.io/horn_guides/abrsm_scales/dominant-sevenths.html) | [Diminished Sevenths](https://kvnknzk.github.io/horn_guides/abrsm_scales/diminished-sevenths.html) | [Extended-Range](https://kvnknzk.github.io/horn_guides/abrsm_scales/extended-range.html)
 
 ## Repository Layout
 
 ```text
 horn_guides/
 ├── index.html                           # Mobile-friendly landing page
+├── abrsm_scales/
+│   ├── build_syllabus_data.mjs          # ABRSM Horn (from 2023) G1-G8 data & fingering mapper
+│   ├── generate_scales.py               # Generator using vendor/vexflow.js + Playwright
+│   ├── scales.html                      # Major & minor scales (harmonic & melodic)
+│   ├── arpeggios.html                   # Major & minor arpeggios
+│   ├── chromatic-scales.html            # Chromatic scales (Grades 3-8)
+│   ├── whole-tone-scales.html           # Whole-tone scales (Grades 5-8)
+│   ├── scales-in-thirds.html            # Scales in thirds (Grades 6-8)
+│   ├── dominant-sevenths.html           # Dominant sevenths resolving to tonic (Grades 4-8)
+│   ├── diminished-sevenths.html         # Diminished sevenths (Grades 5-8)
+│   └── extended-range.html              # Extended-range scales & arpeggios (Grades 7-8)
 ├── fingering_charts/
 │   ├── fingering-chart-f.html           # Written in Horn in F score
 │   ├── fingering-chart-eb.html          # Written in Horn in Eb (Es) score
@@ -39,6 +52,7 @@ Requires Python with Playwright (`playwright` + Chromium), plus Node.js for `fin
 ```bash
 python3 fingering_charts/generate_charts.py
 python3 tuning_guides/generate_tuning_guides.py
+python3 abrsm_scales/generate_scales.py
 ```
 
 ## License
